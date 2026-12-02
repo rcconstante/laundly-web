@@ -5,6 +5,7 @@ import "@fontsource-variable/inter";
 import "lenis/dist/lenis.css";
 import { legalPages } from "../components/LegalPageLayout";
 import { SmoothScroll } from "../components/SmoothScroll";
+import { LocaleProvider, Message } from "../shared/i18n/LocaleProvider";
 import "./globals.css";
 
 const brandName = "LabaPilot";
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <LocaleProvider>
         <SmoothScroll />
         <header className="site-header">
           <nav className="nav-pill" aria-label="Main navigation">
@@ -27,8 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {brandName}
             </Link>
             <div className="site-links">
-              <Link href="/">Home</Link>
-              {legalPages.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+              <Link href="/"><Message>Home</Message></Link>
+              <Link href="/track"><Message>Track</Message></Link>
+              <Link href="/access"><Message>Get started</Message></Link>
+              {legalPages.map(({ href, label }) => <Link key={href} href={href}><Message>{label}</Message></Link>)}
             </div>
           </nav>
         </header>
@@ -37,10 +41,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="site-row">
             <Link href="/" className="footer-brand">{brandName}</Link>
             <nav className="site-links" aria-label="Legal">
-              {legalPages.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+              {legalPages.map(({ href, label }) => <Link key={href} href={href}><Message>{label}</Message></Link>)}
             </nav>
           </div>
         </footer>
+        </LocaleProvider>
       </body>
     </html>
   );

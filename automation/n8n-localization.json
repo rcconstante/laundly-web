@@ -1,0 +1,91 @@
+{
+  "name": "LabaPilot localization drafts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "labapilot-localization",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0b22c1fd-1f4f-43d7-a752-8ab5894abdc1",
+      "name": "Catalog webhook",
+      "webhookId": "9de20c25-bc22-4982-9c26-b70df4254f79"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nif (!body || body.source !== 'en' || !/^[a-z]{2,3}$/.test(body.target || '') ||\n    !Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 30 ||\n    body.messages.some(message => typeof message !== 'string' || message.length > 1000 || !message.trim())) {\n  throw new Error('Invalid catalog batch');\n}\nreturn [{ json: { q: body.messages, source: 'en', target: body.target, format: 'text' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "9ba4160d-8231-4fb5-ba20-1de496f17231",
+      "name": "Validate batch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://translate.example.com/translate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "c745591b-a4b4-4cc7-bc76-44091771e737",
+      "name": "LibreTranslate"
+    }
+  ],
+  "connections": {
+    "Catalog webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate batch": {
+      "main": [
+        [
+          {
+            "node": "LibreTranslate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  }
+}

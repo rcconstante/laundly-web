@@ -1,0 +1,9 @@
+.report-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.report-chart { padding: clamp(15px, 2vw, 23px); border: 1px solid var(--work-line); border-radius: 18px; background: var(--work-surface); color: var(--work-ink); }
+.report-chart h3 { margin: 0; font-weight: 720; }
+.report-chart p { color: var(--work-muted); font-size: .875rem; }
+.report-chart__rows { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.report-chart__label { display: flex; justify-content: space-between; gap: 1rem; overflow-wrap: anywhere; font-size: .875rem; }
+.report-chart__track { height: .5rem; margin-top: .3rem; background: var(--work-pale); border-radius: 1rem; overflow: hidden; }
+.report-chart__bar { height: 100%; background: var(--work-blue); border-radius: inherit; }
+.report-chart__empty { margin-bottom: 0; }
